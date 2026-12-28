@@ -58,6 +58,8 @@ The full figure with coloured arcs and labels is made by [`examples/hero.py`](ex
 Just the number:
 
 ```python
+import reuleaux as rx
+
 rx.overlap_area((0, 0, 1), (0.8, 0.3, 0.6), (0.5, -0.4, 0.7))     # 0.357820532455879
 ```
 
@@ -65,6 +67,8 @@ A whole light curve at once (NumPy arrays broadcast; a moon crossing a planet on
 
 ```python
 import numpy as np
+import reuleaux as rx
+
 x = np.linspace(0.8, 1.15, 100)
 areas = rx.overlap_area_batch(0, 0, 1.0,   0.98, 0, 0.10,   x, 0.02, 0.05)
 ```
@@ -72,8 +76,12 @@ areas = rx.overlap_area_batch(0, 0, 1.0,   0.98, 0, 0.10,   x, 0.02, 0.05)
 Everything the result knows:
 
 ```python
-ov = rx.overlap(c1, c2, c3)
-ov.area, ov.case, ov.n_vertices, ov.reflex   # reflex: some boundary arc is longer than pi
+import reuleaux as rx
+
+circles = [(0, 0, 1.0), (1.05, 0.15, 0.85), (0.45, -0.95, 0.9)]
+ov = rx.overlap(*circles)
+print(round(ov.area, 10), ov.case, ov.n_vertices, ov.reflex)  # 0.2772820698 triangle 3 False
+# reflex: some boundary arc is longer than pi
 ov.vertices, ov.arcs, ov.centroid, ov.boundary()
 ```
 
